@@ -1,5 +1,9 @@
 # ClipForge
 
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)
+![Workflow](https://img.shields.io/badge/workflow-local--first-2563EB)
+
 ClipForge is a local Windows command-line workflow for preparing authorized video footage as short vertical clips. It combines source intake, highlight selection, transcription, captions, editing, quality review, and optional platform upload/submission helpers. It is designed to work locally; it is not a hosted service.
 
 ## Features
@@ -20,6 +24,16 @@ ClipForge is a local Windows command-line workflow for preparing authorized vide
 | Windows integration | Command launchers, DPAPI-protected local credentials, optional Chrome extension |
 
 `clips.py` is the command-line entry point. `app/` contains configuration, data access, media processing, campaign rules, publishing, and worker logic. `chrome-helper/` contains the optional browser extension; `tests/` contains automated checks. Runtime databases, imported footage, credentials, model files, and rendered media remain local and are excluded from Git.
+
+```mermaid
+flowchart LR
+    Input[Authorized footage and campaign terms] --> Intake[Local source intake]
+    Intake --> Select[Highlight selection and transcription]
+    Select --> Edit[Caption and edit configuration]
+    Edit --> Render[Local render and quality review]
+    Render --> Human[Human approval]
+    Human --> Optional[Optional private test or submission helper]
+```
 
 ## Prerequisites and installation
 
@@ -58,3 +72,7 @@ Tests use local fixtures and mocked platform responses. A live pilot additionall
 ## Current status and limitations
 
 This is an actively developed local workflow. Speech recognition and media processing depend on local model/runtime availability; automatic transcription and heuristic highlight selection still need editorial review. Public publishing or campaign submission is not guaranteed by a successful local render. Never expose the local service on a public interface, commit credentials or session data, or treat synthetic examples and simulations as real campaign results.
+
+## License
+
+No project-level license is declared for ClipForge. Third-party dependency terms remain separate.
