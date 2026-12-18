@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "ClipRally Campaign Submitter",
+  "version": "1.0.0",
+  "minimum_chrome_version": "120",
+  "description": "Submits this computer's queued public ClipRally posts to their approved Content Rewards campaign. No AI calls.",
+  "permissions": ["alarms", "storage", "scripting"],
+  "host_permissions": ["http://127.0.0.1:8777/*", "https://contentrewards.com/c/*"],
+  "background": {"service_worker": "background.js"},
+  "action": {"default_title": "ClipRally: click to enable or disable automatic submissions"}
+}
